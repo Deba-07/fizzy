@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fizzy 🥤
 
-## Getting Started
+**Live Demo:** [fizzy-soda.vercel.app](https://fizzy-seven.vercel.app/)
 
-First, run the development server:
+A modern, animated soda brand landing page built with **Next.js 16**, **React Three Fiber**, and **GSAP**. Features immersive 3D soda can animations, scroll-driven interactions, and a clean professional design.
+
+---
+
+## ✨ Features
+
+- **3D Soda Cans** — Real-time WebGL rendering with `@react-three/fiber` and `@react-three/drei`
+- **Scroll Animations** — GSAP ScrollTrigger-driven scene transitions across all sections
+- **5 Flavors** — Black Cherry, Grape, Lemon Lime, Strawberry Lemonade, Watermelon Crush
+- **Interactive Carousel** — Flavor switcher with spinning can animation and color transitions
+- **Sky Dive Section** — Falling can with word-by-word 3D text animation
+- **Alternating Text** — Sticky 3D can with scroll-synced reading sections
+- **Responsive Design** — Mobile-first layout using Tailwind CSS v4
+- **Custom Font** — Alpino variable font (100–900 weight range)
+- **E-Commerce** — Shop page with flavor picker, delivery address form, and Razorpay payment
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS v4 |
+| 3D | Three.js, React Three Fiber, Drei |
+| Animations | GSAP 3 + ScrollTrigger + `@gsap/react` |
+| State | Zustand |
+| Payments | Razorpay |
+| Language | TypeScript 5 |
+| Font | Alpino Variable (local) |
+
+---
+
+## 📁 Project Structure
+
+```
+fizzy/
+├── app/
+│   ├── layout.tsx          # Root layout — font, header, canvas, footer
+│   ├── page.tsx            # Landing page (all sections composed here)
+│   ├── globals.css         # Tailwind base + font theme token
+│   └── api/
+│       ├── create-order/   # POST — Razorpay order creation (server-side)
+│       └── verify-payment/ # POST — HMAC signature verification
+├── components/
+│   ├── common/
+│   │   ├── Bounded.tsx     # Generic section wrapper with max-width
+│   │   ├── Button.tsx      # Reusable CTA button
+│   │   ├── CircleText.tsx  # Animated circular SVG text
+│   │   ├── FizziLogo.tsx   # Brand SVG logo
+│   │   ├── FloatingCan.tsx # Floating animation wrapper for SodaCan
+│   │   ├── Footer.tsx      # Site footer
+│   │   ├── Header.tsx      # Site header / nav
+│   │   ├── SodaCan.tsx     # 3D GLTF soda can with flavor textures
+│   │   ├── TextSplitter.tsx# Splits text for per-word animations
+│   │   └── ViewCanvas.tsx  # Shared Three.js canvas (fixed, full-screen)
+│   └── sections/
+│       ├── hero/           # Hero section with 5-can arrangement + GSAP intro
+│       ├── sky-dive/       # Scroll-pinned falling can with 3D word reveal
+│       ├── carousel/       # Flavor carousel with wavy background circles
+│       └── alternating-text/ # Sticky can + scrolling text blocks
+├── hooks/
+│   ├── useMediaQuery.ts    # SSR-safe responsive breakpoint hook
+│   └── useStore.ts         # Zustand hydration helper
+├── public/
+│   ├── fonts/              # Alpino-Variable.woff / .woff2
+│   ├── hdrs/               # HDR environment maps (lobby, field)
+│   ├── labels/             # Flavor label textures (PNG)
+│   ├── models/             # Soda-can.gltf + binary
+│   └── thumbnails/         # Static hero image thumbnails
+└── store/
+    └── cartStore.ts        # Zustand cart — flavor quantities + total
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up environment variables
+
+Create `.env.local` in the project root:
+
+```env
+# Get yours at https://dashboard.razorpay.com/app/keys
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+RAZORPAY_KEY_SECRET=your_secret_here
+NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+```
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🌐 Deployment
 
-## Learn More
+Deploy to [Vercel](https://vercel.com) with zero configuration:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx vercel
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
