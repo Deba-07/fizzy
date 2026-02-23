@@ -1,65 +1,48 @@
-import Image from "next/image";
+import AlternatingText from "@/components/sections/alternating-text/AlternatingText";
+import Carousel from "@/components/sections/carousel/Carousel";
+import Hero from "@/components/sections/hero/Hero";
+import SkyDive from "@/components/sections/sky-dive/SkyDive";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <Hero
+        heading="Live Gutsy"
+        subheading="Soda Prefered"
+        body="3-5g sugar. 9g fiber. 5 delicious flavors."
+        buttonText="Shop Now"
+        buttonLink="/shop"
+        secondHeading="Try all five flavors"
+        secondBody="Our soda is made with real fruit juice and a touch of cane sugar. We never use artificial sweeteners or high fructose corn syrup. Try all five flavors and find your favorite!"
+        cansImage="/thumbnails/hero.png"
+      />
+
+      <SkyDive
+        flavor="grape"
+        sentence="Experience the thrill of freshness."
+      />
+
+      <Carousel
+        heading="Choose Your Flavor"
+        priceCopy="$2.99 per can • Free shipping on orders over $20"
+      />
+
+      <AlternatingText
+        textGroup={[
+          {
+            heading: "Gut-Friendly Goodness",
+            body: "Our soda is packed with prebiotics and 1 billion probiotics, giving your gut the love it deserves. Say goodbye to bloating and hello to a happy, healthy digestive system with every sip.",
+          },
+          {
+            heading: "Light Calories, Bold Flavors",
+            body: "Indulge in bold, refreshing taste without the guilt. With only 3-5g of sugar and 9g of fiber per can, you can enjoy a delicious treat that's good for you too.",
+          },
+          {
+            heading: "Naturally Refreshing",
+            body: "Made with only the best natural ingredients, our soda is free from artificial sweeteners and flavors. It's a crisp, clean taste that feels as good as it tastes giving you the freedom to live gutsy.",
+          },
+        ]}
+      />
+    </>
   );
 }
